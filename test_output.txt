@@ -1,0 +1,20 @@
+test_FS01_FALSE_START_DEFECT_locked_0A_90s_never_charges (test_session_logic.WhiteBoxTests.test_FS01_FALSE_START_DEFECT_locked_0A_90s_never_charges)
+Regression test for last quarter's defect: lock without current must never bill. ... ok
+test_FS02_the_same_test_FAILS_on_the_legacy_defective_logic (test_session_logic.WhiteBoxTests.test_FS02_the_same_test_FAILS_on_the_legacy_defective_logic) ... ok
+test_TC01_locked_zero_current_30s_waits_no_billing (test_session_logic.WhiteBoxTests.test_TC01_locked_zero_current_30s_waits_no_billing) ... ok
+test_TC02_boundary_exactly_0_5A_no_billing (test_session_logic.WhiteBoxTests.test_TC02_boundary_exactly_0_5A_no_billing) ... ok
+test_TC03_current_0_6A_starts_billing (test_session_logic.WhiteBoxTests.test_TC03_current_0_6A_starts_billing) ... ok
+test_TC04_continuous_low_current_90s_aborts_and_unlocks (test_session_logic.WhiteBoxTests.test_TC04_continuous_low_current_90s_aborts_and_unlocks) ... ok
+test_TC04b_boundary_89s_does_not_abort (test_session_logic.WhiteBoxTests.test_TC04b_boundary_89s_does_not_abort) ... ok
+test_TC05_unlock_during_charging_stops_billing_and_flags (test_session_logic.WhiteBoxTests.test_TC05_unlock_during_charging_stops_billing_and_flags) ... ok
+test_TC06_meter_unreachable_while_charging_holds_state_and_alarms (test_session_logic.WhiteBoxTests.test_TC06_meter_unreachable_while_charging_holds_state_and_alarms) ... ok
+test_TC07_meter_recovery_restarts_low_current_timer (test_session_logic.WhiteBoxTests.test_TC07_meter_recovery_restarts_low_current_timer) ... ok
+test_TC08_current_rises_before_timeout_resets_timer_and_charges (test_session_logic.WhiteBoxTests.test_TC08_current_rises_before_timeout_resets_timer_and_charges) ... ok
+test_TC09_unlocked_before_charging_no_billing_no_fault (test_session_logic.WhiteBoxTests.test_TC09_unlocked_before_charging_no_billing_no_fault) ... ok
+test_TC10_unlocked_with_current_never_bills (test_session_logic.WhiteBoxTests.test_TC10_unlocked_with_current_never_bills) ... ok
+test_TC11_current_value_table (test_session_logic.WhiteBoxTests.test_TC11_current_value_table) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.001s
+
+OK
