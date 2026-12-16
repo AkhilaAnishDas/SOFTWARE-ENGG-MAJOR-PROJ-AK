@@ -1,0 +1,6 @@
+{
+  "name": "VIDYUT — Smart EV Charging Platform",
+  "description": "Smart EV Charging Network & Open Roaming Platform with PRABHA AI, built on VoltPoint Case Study No. 17.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

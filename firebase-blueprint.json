@@ -1,0 +1,222 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Signed-in operator preferences and non-PII workspace profile for vidyut.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Authentication UID matching document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Operator display name shown in workspace header.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "workspacePersona": {
+          "type": "string",
+          "description": "Academic simulation role persona.",
+          "enum": [
+            "Administrator",
+            "Operations Manager",
+            "Partner Network User",
+            "Billing and Support",
+            "Viewer"
+          ]
+        },
+        "theme": {
+          "type": "string",
+          "description": "Preferred UI theme mode.",
+          "enum": ["light", "dark", "system"]
+        },
+        "language": {
+          "type": "string",
+          "description": "Preferred UI and prabha AI language.",
+          "enum": ["en", "hi"]
+        },
+        "notifCharging": { "type": "boolean" },
+        "notifMeter": { "type": "boolean" },
+        "notifPartnerApi": { "type": "boolean" },
+        "notifBilling": { "type": "boolean" },
+        "notifDisputes": { "type": "boolean" },
+        "notifIncidents": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "workspacePersona",
+        "theme",
+        "language",
+        "notifCharging",
+        "notifMeter",
+        "notifPartnerApi",
+        "notifBilling",
+        "notifDisputes",
+        "notifIncidents",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SavedSessionRecord": {
+      "title": "SavedSessionRecord",
+      "description": "Verified EV charging session CDR or simulator trace persisted by an operator.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sessionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "partnerId": {
+          "type": "string",
+          "enum": ["emsp-001", "emsp-002", "emsp-003"]
+        },
+        "chargePointId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 40
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "WAITING_FOR_CURRENT",
+            "CHARGING",
+            "ABORTED",
+            "FAULT",
+            "COMPLETED",
+            "DISPUTED"
+          ]
+        },
+        "billingStatus": {
+          "type": "string",
+          "enum": ["NOT_STARTED", "ACTIVE", "SUSPENDED", "STOPPED", "DISPUTED"]
+        },
+        "meterQuality": {
+          "type": "string",
+          "enum": ["VALID", "UNAVAILABLE", "UNRECONCILED"]
+        },
+        "verifiedEnergyKWh": { "type": "number" },
+        "disputedEnergyKWh": { "type": "number" },
+        "amountInr": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "tariffVersion": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "idempotencyKey": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 80
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "sessionId",
+        "partnerId",
+        "chargePointId",
+        "state",
+        "billingStatus",
+        "meterQuality",
+        "verifiedEnergyKWh",
+        "disputedEnergyKWh",
+        "amountInr",
+        "tariffVersion",
+        "idempotencyKey",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DisputeRecord": {
+      "title": "DisputeRecord",
+      "description": "Billing dispute case logged under BR-09 / BR-14 audit rules.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "disputeId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sessionId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 64
+        },
+        "partnerId": {
+          "type": "string",
+          "enum": ["emsp-001", "emsp-002", "emsp-003"]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 300
+        },
+        "reportedEnergyKWh": { "type": "number" },
+        "verifiedEnergyKWh": { "type": "number" },
+        "disputedEnergyKWh": { "type": "number" },
+        "status": {
+          "type": "string",
+          "enum": ["OPEN", "INVESTIGATING", "AWAITING_PARTNER", "RESOLVED", "REJECTED"]
+        },
+        "resolutionOutcome": {
+          "type": "string",
+          "enum": ["Pending", "Upheld", "Partly upheld", "Rejected"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "disputeId",
+        "sessionId",
+        "partnerId",
+        "reason",
+        "reportedEnergyKWh",
+        "verifiedEnergyKWh",
+        "disputedEnergyKWh",
+        "status",
+        "resolutionOutcome",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-isolated operator profile and UI preferences (no PII fields stored)."
+    },
+    "/users/{userId}/savedSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/SavedSessionRecord" },
+      "description": "Completed or disputed simulator Charge Detail Records owned by userId."
+    },
+    "/users/{userId}/disputes/{disputeId}": {
+      "schema": { "$ref": "#/entities/DisputeRecord" },
+      "description": "Operator-logged dispute tickets bound to verified session records."
+    }
+  }
+}

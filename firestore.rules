@@ -1,0 +1,230 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---------- Shared Security Primitives ----------
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        request.auth.token.email == 'akhilaanish8764@gmail.com'
+      );
+    }
+
+    // ---------- Validation Blueprints ----------
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'displayName', 'workspacePersona', 'theme', 'language',
+          'notifCharging', 'notifMeter', 'notifPartnerApi', 'notifBilling',
+          'notifDisputes', 'notifIncidents', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'displayName', 'workspacePersona', 'theme', 'language',
+          'notifCharging', 'notifMeter', 'notifPartnerApi', 'notifBilling',
+          'notifDisputes', 'notifIncidents', 'createdAt', 'updatedAt'
+        ])
+        && data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128 && data.uid == userId
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80
+        && data.workspacePersona is string && data.workspacePersona.size() <= 32
+        && data.workspacePersona in ['Administrator', 'Operations Manager', 'Partner Network User', 'Billing and Support', 'Viewer']
+        && data.theme is string && data.theme.size() <= 10 && data.theme in ['light', 'dark', 'system']
+        && data.language is string && data.language.size() <= 4 && data.language in ['en', 'hi']
+        && data.notifCharging is bool
+        && data.notifMeter is bool
+        && data.notifPartnerApi is bool
+        && data.notifBilling is bool
+        && data.notifDisputes is bool
+        && data.notifIncidents is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSavedSession(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'sessionId', 'partnerId', 'chargePointId', 'state',
+          'billingStatus', 'meterQuality', 'verifiedEnergyKWh', 'disputedEnergyKWh',
+          'amountInr', 'tariffVersion', 'idempotencyKey', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'sessionId', 'partnerId', 'chargePointId', 'state',
+          'billingStatus', 'meterQuality', 'verifiedEnergyKWh', 'disputedEnergyKWh',
+          'amountInr', 'tariffVersion', 'idempotencyKey', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 && data.ownerId == userId
+        && data.sessionId is string && data.sessionId.size() >= 1 && data.sessionId.size() <= 64 && data.sessionId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.partnerId is string && data.partnerId.size() <= 16 && data.partnerId in ['emsp-001', 'emsp-002', 'emsp-003']
+        && data.chargePointId is string && data.chargePointId.size() >= 3 && data.chargePointId.size() <= 40
+        && data.state is string && data.state.size() <= 24 && data.state in ['WAITING_FOR_CURRENT', 'CHARGING', 'ABORTED', 'FAULT', 'COMPLETED', 'DISPUTED']
+        && data.billingStatus is string && data.billingStatus.size() <= 16 && data.billingStatus in ['NOT_STARTED', 'ACTIVE', 'SUSPENDED', 'STOPPED', 'DISPUTED']
+        && data.meterQuality is string && data.meterQuality.size() <= 16 && data.meterQuality in ['VALID', 'UNAVAILABLE', 'UNRECONCILED']
+        && data.verifiedEnergyKWh is number && data.verifiedEnergyKWh >= 0 && data.verifiedEnergyKWh <= 10000
+        && data.disputedEnergyKWh is number && data.disputedEnergyKWh >= 0 && data.disputedEnergyKWh <= 10000
+        && data.amountInr is string && data.amountInr.size() >= 1 && data.amountInr.size() <= 24
+        && data.tariffVersion is string && data.tariffVersion.size() >= 1 && data.tariffVersion.size() <= 32
+        && data.idempotencyKey is string && data.idempotencyKey.size() >= 3 && data.idempotencyKey.size() <= 80
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidDispute(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'disputeId', 'sessionId', 'partnerId', 'reason',
+          'reportedEnergyKWh', 'verifiedEnergyKWh', 'disputedEnergyKWh',
+          'status', 'resolutionOutcome', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'disputeId', 'sessionId', 'partnerId', 'reason',
+          'reportedEnergyKWh', 'verifiedEnergyKWh', 'disputedEnergyKWh',
+          'status', 'resolutionOutcome', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 && data.ownerId == userId
+        && data.disputeId is string && data.disputeId.size() >= 3 && data.disputeId.size() <= 64 && data.disputeId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.sessionId is string && data.sessionId.size() >= 3 && data.sessionId.size() <= 64
+        && data.partnerId is string && data.partnerId.size() <= 16 && data.partnerId in ['emsp-001', 'emsp-002', 'emsp-003']
+        && data.reason is string && data.reason.size() >= 3 && data.reason.size() <= 300
+        && data.reportedEnergyKWh is number && data.reportedEnergyKWh >= 0 && data.reportedEnergyKWh <= 10000
+        && data.verifiedEnergyKWh is number && data.verifiedEnergyKWh >= 0 && data.verifiedEnergyKWh <= 10000
+        && data.disputedEnergyKWh is number && data.disputedEnergyKWh >= 0 && data.disputedEnergyKWh <= 10000
+        && data.status is string && data.status.size() <= 20 && data.status in ['OPEN', 'INVESTIGATING', 'AWAITING_PARTNER', 'RESOLVED', 'REJECTED']
+        && data.resolutionOutcome is string && data.resolutionOutcome.size() <= 20 && data.resolutionOutcome in ['Pending', 'Upheld', 'Partly upheld', 'Rejected']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // ---------- Admin Markers (immutable to clients) ----------
+    match /admins/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list, create, update, delete: if false;
+    }
+
+    // ---------- Operator Profiles (owner-isolated, no list) ----------
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && (isOwner(userId) || isAdmin())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName', 'workspacePersona', 'theme', 'language',
+          'notifCharging', 'notifMeter', 'notifPartnerApi', 'notifBilling',
+          'notifDisputes', 'notifIncidents', 'updatedAt'
+        ]);
+
+      allow delete: if isValidId(userId) && isAdmin();
+
+      // ---------- Saved Sessions Subcollection (Master Gate via /users/{userId}) ----------
+      match /savedSessions/{sessionId} {
+        allow get: if isValidId(userId) && isValidId(sessionId)
+          && (isOwner(userId) || isAdmin())
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow list: if isVerifiedUser()
+          && existing().ownerId == request.auth.uid;
+
+        allow create: if isValidId(userId) && isValidId(sessionId)
+          && isOwner(userId)
+          && isValidSavedSession(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow update: if isValidId(userId) && isValidId(sessionId)
+          && isValidSavedSession(incoming(), userId)
+          && (
+            isAdmin() ||
+            (
+              isOwner(userId)
+              && !(existing().state in ['COMPLETED', 'ABORTED'])
+              && incoming().ownerId == existing().ownerId
+              && incoming().sessionId == existing().sessionId
+              && incoming().createdAt == existing().createdAt
+              && incoming().updatedAt == request.time
+              && incoming().diff(existing()).affectedKeys().hasOnly([
+                'state', 'billingStatus', 'meterQuality', 'verifiedEnergyKWh',
+                'disputedEnergyKWh', 'amountInr', 'updatedAt'
+              ])
+            )
+          );
+
+        allow delete: if isValidId(userId) && isValidId(sessionId) && (isOwner(userId) || isAdmin());
+      }
+
+      // ---------- Disputes Subcollection (Master Gate + Terminal State Lock) ----------
+      match /disputes/{disputeId} {
+        allow get: if isValidId(userId) && isValidId(disputeId)
+          && (isOwner(userId) || isAdmin())
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow list: if isVerifiedUser()
+          && existing().ownerId == request.auth.uid;
+
+        allow create: if isValidId(userId) && isValidId(disputeId)
+          && isOwner(userId)
+          && isValidDispute(incoming(), userId)
+          && incoming().status == 'OPEN'
+          && incoming().resolutionOutcome == 'Pending'
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow update: if isValidId(userId) && isValidId(disputeId)
+          && isValidDispute(incoming(), userId)
+          && (
+            isAdmin() ||
+            (
+              isOwner(userId)
+              && !(existing().status in ['RESOLVED', 'REJECTED'])
+              && incoming().ownerId == existing().ownerId
+              && incoming().disputeId == existing().disputeId
+              && incoming().sessionId == existing().sessionId
+              && incoming().createdAt == existing().createdAt
+              && incoming().updatedAt == request.time
+              && incoming().diff(existing()).affectedKeys().hasOnly([
+                'status', 'resolutionOutcome', 'disputedEnergyKWh', 'updatedAt'
+              ])
+            )
+          );
+
+        allow delete: if isValidId(userId) && isValidId(disputeId) && isAdmin();
+      }
+    }
+  }
+}
