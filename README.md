@@ -13,17 +13,37 @@
 
 ## 🛠️ Tech Stack
 
-![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Streamlit-Application-FF4B4B?logo=streamlit&logoColor=white)
-![Machine Learning](https://img.shields.io/badge/Machine-Learning-orange)
-![MLP Regressor](https://img.shields.io/badge/MLP-Regressor-green)
 ![React](https://img.shields.io/badge/React-Frontend-61DAFB?logo=react&logoColor=black)
-![Vite](https://img.shields.io/badge/Vite-Development-646CFF?logo=vite&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-Language-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-Build_Tool-646CFF?logo=vite&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-Runtime-339933?logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express-Backend-000000?logo=express&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-Integration-FFCA28?logo=firebase&logoColor=black)
+![Google Gemini](https://img.shields.io/badge/Google-Gemini_AI-8E75B2?logo=googlegemini&logoColor=white)
+![Render](https://img.shields.io/badge/Render-Backend_Deployment-46E3B7?logo=render&logoColor=black)
+![Vercel](https://img.shields.io/badge/Vercel-Frontend_Deployment-000000?logo=vercel&logoColor=white)
 
-![Case Study](https://img.shields.io/badge/Case%20Study-175-gold)
-![Module](https://img.shields.io/badge/Module-IX-9AC7A5)
-![Course Outcome](https://img.shields.io/badge/Course%20Outcome-CO5-236B50)
-![Model](https://img.shields.io/badge/Model-Successfully%20Trained-44CC11)
+![Case Study](https://img.shields.io/badge/Case_Study-17-gold)
+![Semester](https://img.shields.io/badge/Semester-III-blue)
+![Course](https://img.shields.io/badge/Software_Engineering-Project_Management-purple)
+![Platform](https://img.shields.io/badge/Platform-Web_Application-success)
+![AI Assistant](https://img.shields.io/badge/AI_Assistant-PRABHA-8E75B2)
+![Open Roaming](https://img.shields.io/badge/EV-Open_Roaming-00A86B)
+
+![API](https://img.shields.io/badge/API-REST-009688)
+![Versioning](https://img.shields.io/badge/API_Versioning-Semantic_Versioning-blue)
+![UML](https://img.shields.io/badge/Design-UML-purple)
+![Testing](https://img.shields.io/badge/Testing-White_Box_Testing-orange)
+![Quality](https://img.shields.io/badge/Quality_Assurance-Contract_Testing-success)
+![Reliability](https://img.shields.io/badge/Reliability-SLA_Monitoring-2E86C1)
+![CI/CD](https://img.shields.io/badge/DevOps-CI%2FCD-black)
+
+![Status](https://img.shields.io/badge/Status-Deployed-success)
+![Project](https://img.shields.io/badge/Project-Academic_Project-blueviolet)
+![Domain](https://img.shields.io/badge/Domain-Electric_Mobility-00A86B)
+![Network](https://img.shields.io/badge/Network-Smart_Charging-blue)
+![Roaming](https://img.shields.io/badge/Connectivity-Open_Roaming-orange)
+
 
 ## 🚀 Live Deployment
 
