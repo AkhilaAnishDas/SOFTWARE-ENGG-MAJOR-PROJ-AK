@@ -11,6 +11,20 @@
   <a href="https://github.com/AkhilaAnishDas">Developer Profile</a>
 </p>
 
+## 🛠️ Tech Stack
+
+![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-Application-FF4B4B?logo=streamlit&logoColor=white)
+![Machine Learning](https://img.shields.io/badge/Machine-Learning-orange)
+![MLP Regressor](https://img.shields.io/badge/MLP-Regressor-green)
+![React](https://img.shields.io/badge/React-Frontend-61DAFB?logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-Development-646CFF?logo=vite&logoColor=white)
+
+![Case Study](https://img.shields.io/badge/Case%20Study-175-gold)
+![Module](https://img.shields.io/badge/Module-IX-9AC7A5)
+![Course Outcome](https://img.shields.io/badge/Course%20Outcome-CO5-236B50)
+![Model](https://img.shields.io/badge/Model-Successfully%20Trained-44CC11)
+
 ## 🚀 Live Deployment
 
 - 🌐 **Live Website (Vercel):** https://vidyut-smart-ev.vercel.app
