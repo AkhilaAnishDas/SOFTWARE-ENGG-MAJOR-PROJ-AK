@@ -1,3 +1,4 @@
+import { apiUrl } from "../api";
 import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type {
   AuthUser,
@@ -297,7 +298,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   // Check server health & Gemini key status
   useEffect(() => {
-    fetch("/api/health")
+    fetch(apiUrl("/api/health"))
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         if (data && typeof data.geminiConfigured === "boolean") {

@@ -1,3 +1,4 @@
+import { apiUrl } from "../api";
 import React, { useEffect, useRef, useState } from "react";
 import {
   AlertCircle,
@@ -276,7 +277,7 @@ export const PrabhaAiPage: React.FC = () => {
     let receivedAnyChunk = false;
 
     try {
-      const res = await fetch("/api/prabha/chat", {
+      const res = await fetch(apiUrl("/api/prabha/chat"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

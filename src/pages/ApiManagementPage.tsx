@@ -1,3 +1,4 @@
+import { apiUrl } from "../api";
 import React, { useState } from "react";
 import { Check, Copy, Shield, Zap } from "lucide-react";
 import { useApp } from "../context/AppContext.tsx";
@@ -33,7 +34,7 @@ export const ApiManagementPage: React.FC = () => {
   const runPlayground = async () => {
     setPlaygroundBusy(true);
     try {
-      const res = await fetch("/api/v1/roaming/authorisations", {
+      const res = await fetch(apiUrl("/api/v1/roaming/authorisations"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
