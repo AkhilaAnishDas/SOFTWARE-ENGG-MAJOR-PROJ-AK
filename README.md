@@ -11,6 +11,11 @@
   <a href="https://github.com/AkhilaAnishDas">Developer Profile</a>
 </p>
 
+## 🚀 Live Deployment
+
+- 🌐 **Live Website (Vercel):** https://vidyut-smart-ev.vercel.app
+- ⚙️ **Backend API (Render):** https://vidyut-backend-d7tn.onrender.com
+
 ---
 
 ## 📌 Project Overview
